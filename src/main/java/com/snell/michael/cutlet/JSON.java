@@ -124,6 +124,18 @@ public class JSON extends CutletJXPathContext<JSON> {
     }
 
     /**
+     * Return an XPath step for a literal JSON key, including spaces and leading digits.
+     * For example, use JSON.key("012 345") + "/name" to read a name under a phone number.
+     */
+    public static String key(String name) {
+        // XPath 1.0 has no escape sequence for the delimiter of a string literal.
+        String literal = name.contains("'")
+            ? "concat('" + name.replace("'", "', \"'\", '") + "')"
+            : "'" + name + "'";
+        return ".[@name=" + literal + "]";
+    }
+
+    /**
      * Create an empty JSONCutlet
      */
     public static JSON create() {
