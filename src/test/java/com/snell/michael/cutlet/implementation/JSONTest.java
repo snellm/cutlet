@@ -31,6 +31,28 @@ import static org.joda.time.DateTimeZone.UTC;
 import static org.junit.Assert.*;
 
 public class JSONTest {
+    @Test
+    public void literalKeysInXPath() {
+        JSON json = JSON.create();
+        String number = JSON.key("00123");
+        String name = JSON.key("full name");
+        json.add(number).withString(name, "Joe");
+
+        assertEquals("Joe", json.getString(number + "/" + name));
+        assertEquals("Joe", json.get(number).getString(name));
+        assertTrue(json.exists(number));
+        assertFalse(json.exists(JSON.key("123")));
+        assertEquals(JSON.parse("{\"00123\":{\"full name\":\"Joe\"}}"), json);
+    }
+
+    @Test
+    public void literalKeysWithQuotesAndPathSeparators() {
+        String key = "Jane's \"home/office\"";
+        JSON json = JSON.create().withString(JSON.key(key), "555");
+        assertTrue(json.getChildren().contains(key));
+        assertEquals("555", json.getString(JSON.key(key)));
+    }
+
     private enum StateEnum {
         Ohio, NY
     }

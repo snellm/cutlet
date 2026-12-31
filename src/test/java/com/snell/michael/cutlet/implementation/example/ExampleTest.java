@@ -34,7 +34,7 @@ public class ExampleTest {
         // Example starts
         JSON output = JSON.create();
         for (XML person : XML.parse(readFile("input.xml")).getList("person")) {
-            output.add("mobile-" + person.getString("phonenumber[@type = 'mobile']"))
+            output.add(JSON.key(person.getString("phonenumber[@type = 'mobile']")))
                 .withString("forename", person.getString("firstname"))
                 .withString("surname", person.getString("lastname"));
         }

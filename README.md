@@ -59,11 +59,15 @@ array of their mobile phone numbers to names, changing the keys for "firstname" 
 ````java
 JSON output = JSON.create();
 XML.parseFile("input.xml").getList("person").forEach(person -> 
-    output.add("mobile-" + person.getString("phonenumber[@type = 'mobile']"))
+    output.add(JSON.key(person.getString("phonenumber[@type = 'mobile']")))
         .withString("forename", person.getString("firstname"))
         .withString("surname", person.getString("lastname")));
 String json = output.write(PRETTY);
 ````
+
+Use `JSON.key` to address one literal key in an XPath. This preserves leading zeros and spaces in
+phone numbers. For example, `output.getString(JSON.key("0491 570 999") + "/surname")` returns
+`"Neuman"`. The remaining XPath steps still work as usual.
 
 See the [JSON](https://github.com/snellm/cutlet/blob/master/src/test/java/com/snell/michael/cutlet/implementation/JSONTest.java) and 
 [XML](https://github.com/snellm/cutlet/blob/master/src/test/java/com/snell/michael/cutlet/implementation/XMLTest.java) tests cases for more examples.
